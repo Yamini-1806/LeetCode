@@ -1,12 +1,14 @@
 class Solution {
 public:
     string removeStars(string s) {
-        int n=s.size(),i=0;
-        string res;
-        for(int i=0;i<n;i++){
-            if (!res.empty() && s[i]=='*') res.pop_back();
-            else res.push_back(s[i]);
+        int n=s.size(),l=0;
+        for(int r=0;r<n;r++){
+            if(s[r]=='*') l--;
+            else{
+                s[l]=s[r];
+                l++;
+            }
         }
-        return res;
+        return s.substr(0,l);
     }
 };
