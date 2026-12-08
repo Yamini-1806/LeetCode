@@ -4,13 +4,14 @@ public:
         unordered_set<int> s(nums.begin(),nums.end());
         int best=0;
         for(int x:s){
-            if(s.count(x-1)) continue;
-            int curr=x,len=1;
-            while(s.count(curr+1)){
-                curr++;
-                len++;
+            if(!s.count(x-1)){
+                int curr=x,len=1;
+                while(s.count(curr+1)){
+                    curr++;
+                    len++;
+                }
+                best=max(best,len);
             }
-            best=max(best,len);
         }
         return best;    
     }
